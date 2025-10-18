@@ -1,0 +1,33 @@
+
+services:
+  # 1. Backend Service (Express)
+  backend:
+    build:
+      context: ./backend # Path to your backend folder
+    container_name: backend-api-dev
+    ports:
+      - "5000:5000" # Expose to host: allows access via localhost:5000
+    volumes:
+      # Live syncs code changes (essential for development)
+      - ./backend:/app:cached
+      # Prevents host's node_modules from overwriting container's
+      - /app/node_modules 
+    restart: unless-stopped
+    command: npm start # Uses the start script from package.json
+
+  # 2. Frontend Service (React/Vite)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev # Use the dev-specific Dockerfile
+    container_name: frontend-web-dev
+    ports:
+      - "3000:3000" # Expose to host: allows access via localhost:3000
+    volumes:
+      # Live syncs code changes (essential for development)
+      - ./frontend:/app:cached
+      # Prevents host's node_modules from overwriting container's
+      - /app/node_modules
+    depends_on:
+      - backend # Ensures the backend is ready first
+    restart: unless-stopped

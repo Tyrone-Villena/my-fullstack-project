@@ -1,0 +1,7 @@
+# Ignore files and directories that shouldn't be copied into the images
+node_modules
+npm-debug.log
+.git
+.gitignore
+.vscode
+.DS_Store

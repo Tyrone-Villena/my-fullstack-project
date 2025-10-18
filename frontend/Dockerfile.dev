@@ -1,0 +1,19 @@
+# Use an appropriate base image for React development
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy only dependency files first
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy application code
+COPY . .
+
+# Expose the port Vite is set to run on
+EXPOSE 3000
+
+# Command to start the development server
+CMD ["npm", "run", "dev"]
